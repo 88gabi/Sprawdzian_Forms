@@ -33,13 +33,14 @@ interface guest{
 }
 function GuestItem(g:guest){
   var inicjal=g.name.split(" ");
+  //const[form,setForm]=useState({name:"",email:"",phoneNo:"",ticke})
   return(
-  <article key={g.name} className="list-group-item px-0 py-3">
+  <article  className="list-group-item px-0 py-3">
 
                   <div className="d-flex align-items-center gap-3">
 
                     <div className="guest-avatar">
-                      {inicjal[0][0]+inicjal[1][0]}
+                      {/* { inicjal[0][0]+inicjal[1][0]} */}
                     </div>
 
                     <div className="flex-grow-1">
@@ -72,8 +73,95 @@ function GuestItem(g:guest){
 
                 </article>)
 }
+ var bledy=[false,false,false,false,false]
 function App() {
-  const [guests,setGuests]=useState(initialGuests)
+  const [guests,setGuests]=useState(initialGuests);
+  const[form,setForm]=useState({name:"",email:"",phone:"",ticketType:""});
+
+  function Form(){
+  return(
+    <form onSubmit={handleSubmit}>
+                <div className="mb-3">
+                  <label className="form-label"  htmlFor='name' >
+                    Imię i nazwisko
+                  </label>
+                  <input
+                    type="text" id="name" name='name'
+                    className="form-control is-invalid"
+                    placeholder="Jan Kowalski"
+                    onChange={handleForm}
+                    onBlur={(e)=>{if(e.target.value.length<=3)bledy[0]=true}}
+                  />
+                  <div className="invalid-feedback">
+                    Podaj poprawne imię i nazwisko.
+                  </div>
+                </div>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor='email' >
+                    Adres email
+                  </label>
+                  <input
+                    type="email" name='email'
+                    className="form-control is-invalid"
+                    placeholder="jan.kowalski@mail.com"
+                     onChange={handleForm}
+                     onBlur={(e)=>{if(e.target.value.length!=12 && e.target.value.length!=9)bledy[2]=true}}
+                  />
+                  <div className="invalid-feedback">
+                    Podaj poprawny email.
+                  </div>
+                </div>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor='phone' >
+                    Numer telefonu
+                  </label>
+                  <input
+                    type="tel" name='phone' id='phoneNo'
+                    className="form-control is-invalid"
+                    placeholder="123456789"
+                    onChange={handleForm}
+                  />
+                  <div className="invalid-feedback">
+                    Podaj poprawny numer telefonu.
+                  </div>
+                </div>
+                  <div className="mb-3">
+                  <label className="form-label" id="ticketType" htmlFor='ticketType' >
+                    Rodzaj biletu
+                  </label>
+                  <select id='ticketType'name='ticketType' onChange={(e)=>setForm(form=>({...form,ticketType:e.target.value}))}>
+                    <option value="standard">Standard</option>
+                    <option value="student">Student</option>
+                    <option value="vip">VIP</option>
+                    <option value="premium">Premium</option>
+                    <option value="speaker">Speaker</option>
+                  </select>
+
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn btn-primary w-100"
+                >
+                  Dodaj uczestnika
+                </button>
+
+              </form>
+  )
+}
+const handleSubmit=( e: React.SubmitEvent<HTMLFormElement>)=>{
+  console.log(guests);
+  e.preventDefault();
+  let p=form.phone;
+  if(p.length==9)p="+48"+p;
+  const g:guest={...form,id:guests.length+1,phone:p}
+  setGuests([...guests,g])
+  setForm({name:"",email:"",phone:"",ticketType:""})
+}
+const handleForm=(e: React.ChangeEvent<HTMLInputElement, HTMLSelectElement>)=>{
+setForm(form=>({...form,[e.target.name]:e.target.value}))
+}
+
   return (
     <>
       {/* <!-- NAVBAR --> */}
@@ -143,34 +231,8 @@ function App() {
               <h2 className="h5 fw-bold mb-3">
                 Dodaj uczestnika
               </h2>
-
-              <form>
-
-                <div className="mb-3">
-                  <label className="form-label">
-                    Imię i nazwisko
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control is-invalid"
-                    placeholder="Jan Kowalski"
-                  />
-                  <div className="invalid-feedback">
-                    Podaj poprawne imię i nazwisko.
-                  </div>
-                </div>
-
-
-                {/* TODO: Registration form */}
-
-                <button
-                  type="submit"
-                  className="btn btn-primary w-100"
-                >
-                  Dodaj uczestnika
-                </button>
-
-              </form>
+            <Form></Form>
+              
             </section>
           </div>
 
@@ -221,7 +283,7 @@ function App() {
 
               {/* <!-- GUEST ITEMS --> */}
               <div className="list-group list-group-flush">
-                {guests.map(gu=><GuestItem {...gu} />)}
+                {guests.map(gu=><GuestItem {...gu} key={gu.name} />)}
               </div>
 
 
