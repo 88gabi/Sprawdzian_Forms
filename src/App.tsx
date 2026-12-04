@@ -85,45 +85,62 @@ function App() {
                   <label className="form-label"  htmlFor='name' >
                     Imię i nazwisko
                   </label>
-                  <input
+                  {bledy[0] ?<input
                     type="text" id="name" name='name'
                     className="form-control is-invalid"
                     placeholder="Jan Kowalski"
                     onChange={handleForm}
                     onBlur={(e)=>{if(e.target.value.length<=3)bledy[0]=true}}
-                  />
-                  <div className="invalid-feedback">
+                  />:<input
+                    type="text" id="name" name='name'
+                    className="form-control"
+                    placeholder="Jan Kowalski"
+                    onChange={handleForm}
+                    onBlur={(e)=>{if(e.target.value.length<=3)bledy[0]=true}}
+                  />}
+                  {bledy[0] &&<div className="invalid-feedback">
                     Podaj poprawne imię i nazwisko.
-                  </div>
+                  </div>}
                 </div>
                 <div className="mb-3">
                   <label className="form-label" htmlFor='email' >
                     Adres email
                   </label>
-                  <input
+                  {bledy[1] ?<input
                     type="email" name='email'
                     className="form-control is-invalid"
                     placeholder="jan.kowalski@mail.com"
                      onChange={handleForm}
                      onBlur={(e)=>{if(e.target.value.length!=12 && e.target.value.length!=9)bledy[2]=true}}
-                  />
-                  <div className="invalid-feedback">
+                  />:<input
+                    type="email" name='email'
+                    className="form-control "
+                    placeholder="jan.kowalski@mail.com"
+                     onChange={handleForm}
+                     onBlur={(e)=>{if(e.target.value.length!=12 && e.target.value.length!=9)bledy[2]=true}}
+                  />}
+                  {bledy[1] &&<div className="invalid-feedback">
                     Podaj poprawny email.
-                  </div>
+                  </div>}
                 </div>
                 <div className="mb-3">
                   <label className="form-label" htmlFor='phone' >
                     Numer telefonu
                   </label>
-                  <input
+                  {bledy[3] ?<input
                     type="tel" name='phone' id='phoneNo'
                     className="form-control is-invalid"
                     placeholder="123456789"
                     onChange={handleForm}
-                  />
-                  <div className="invalid-feedback">
+                  />:<input
+                    type="tel" name='phone' id='phoneNo'
+                    className="form-control "
+                    placeholder="123456789"
+                    onChange={handleForm}
+                  />}
+                  {bledy[3] &&<div className="invalid-feedback">
                     Podaj poprawny numer telefonu.
-                  </div>
+                  </div>}
                 </div>
                   <div className="mb-3">
                   <label className="form-label" id="ticketType" htmlFor='ticketType' >
@@ -152,11 +169,12 @@ function App() {
 const handleSubmit=( e: React.SubmitEvent<HTMLFormElement>)=>{
   console.log(guests);
   e.preventDefault();
-  let p=form.phone;
+  if(bledy[0]==false &&bledy[1]==false&&bledy[2]==false)
+  {let p=form.phone;
   if(p.length==9)p="+48"+p;
   const g:guest={...form,id:guests.length+1,phone:p}
   setGuests([...guests,g])
-  setForm({name:"",email:"",phone:"",ticketType:""})
+  setForm({name:"",email:"",phone:"",ticketType:""})}
 }
 const handleForm=(e: React.ChangeEvent<HTMLInputElement, HTMLSelectElement>)=>{
 setForm(form=>({...form,[e.target.name]:e.target.value}))
