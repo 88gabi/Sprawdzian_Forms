@@ -1,7 +1,7 @@
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './App.css'
-import {useState} from 'react';
-const initialGuests:guest[]= [
+import { useState } from 'react';
+const initialGuests: guest[] = [
   {
     id: 1,
     name: "Anna Kowalska",
@@ -24,165 +24,154 @@ const initialGuests:guest[]= [
     ticketType: "student",
   },
 ];
-interface guest{
+interface guest {
   id: number,
-    name: string,
-    email: string,
-    phone: string,
-    ticketType: string,
+  name: string,
+  email: string,
+  phone: string,
+  ticketType: string,
 }
-function GuestItem(g:guest){
-  var inicjal=g.name.split(" ");
+function GuestItem(g: guest) {
+  var inicjal = g.name.split(" ");
   //const[form,setForm]=useState({name:"",email:"",phoneNo:"",ticke})
-  return(
-  <article  className="list-group-item px-0 py-3">
+  return (
+    <article className="list-group-item px-0 py-3">
 
-                  <div className="d-flex align-items-center gap-3">
+      <div className="d-flex align-items-center gap-3">
 
-                    <div className="guest-avatar">
-                      {/* { inicjal[0][0]+inicjal[1][0]} */}
-                    </div>
+        <div className="guest-avatar">
+          {/* { inicjal[0][0]+inicjal[1][0]} */}
+        </div>
 
-                    <div className="flex-grow-1">
-                      <div className="fw-semibold">
-                        {g.name}
-                      </div>
-                      <div className="small text-secondary">
-                        {g.email}
-                      </div>
-                      <div className="small text-secondary">
-                        {g.phone}
-                      </div>
-                    </div>
+        <div className="flex-grow-1">
+          <div className="fw-semibold">
+            {g.name}
+          </div>
+          <div className="small text-secondary">
+            {g.email}
+          </div>
+          <div className="small text-secondary">
+            {g.phone}
+          </div>
+        </div>
 
-                    <div className="text-end">
-                      <span className="badge bg-primary">
-                        {g.ticketType}
-                      </span>
-                      <div className="mt-2">
-                        <button
-                          className="btn btn-sm btn-outline-danger"
-                          type="button"
-                        >
-                          Usuń
-                        </button>
-                      </div>
-                    </div>
+        <div className="text-end">
+          <span className="badge bg-primary">
+            {g.ticketType}
+          </span>
+          <div className="mt-2">
+            <button
+              className="btn btn-sm btn-outline-danger"
+              type="button"
+            >
+              Usuń
+            </button>
+          </div>
+        </div>
 
-                  </div>
+      </div>
 
-                </article>)
+    </article>)
 }
- var bledy=[false,false,false,false,false]
+var bledy = [false, false, false, false, false]
 function App() {
-  const [guests,setGuests]=useState(initialGuests);
-  const[form,setForm]=useState({name:"",email:"",phone:"",ticketType:""});
+  const [guests, setGuests] = useState(initialGuests);
+  const [form, setForm] = useState({ name: "", email: "", phone: "", ticketType: "Standard" });
 
-  function Form(){
-  return(
-    <form onSubmit={handleSubmit}>
-                <div className="mb-3">
-                  <label className="form-label"  htmlFor='name' >
-                    Imię i nazwisko
-                  </label>
-                  {bledy[0] ?<input
-                    type="text" id="name" name='name'
-                    className="form-control is-invalid"
-                    placeholder="Jan Kowalski"
-                    onChange={handleForm}
-                    onBlur={(e)=>{if(e.target.value.length<=3)bledy[0]=true}}
-                  />:<input
-                    type="text" id="name" name='name'
-                    className="form-control"
-                    placeholder="Jan Kowalski"
-                    onChange={handleForm}
-                    onBlur={(e)=>{if(e.target.value.length<=3)bledy[0]=true}}
-                  />}
-                  {bledy[0] &&<div className="invalid-feedback">
-                    Podaj poprawne imię i nazwisko.
-                  </div>}
-                </div>
-                <div className="mb-3">
-                  <label className="form-label" htmlFor='email' >
-                    Adres email
-                  </label>
-                  {bledy[1] ?<input
-                    type="email" name='email'
-                    className="form-control is-invalid"
-                    placeholder="jan.kowalski@mail.com"
-                     onChange={handleForm}
-                     onBlur={(e)=>{if(e.target.value.length!=12 && e.target.value.length!=9)bledy[2]=true}}
-                  />:<input
-                    type="email" name='email'
-                    className="form-control "
-                    placeholder="jan.kowalski@mail.com"
-                     onChange={handleForm}
-                     onBlur={(e)=>{if(e.target.value.length!=12 && e.target.value.length!=9)bledy[2]=true}}
-                  />}
-                  {bledy[1] &&<div className="invalid-feedback">
-                    Podaj poprawny email.
-                  </div>}
-                </div>
-                <div className="mb-3">
-                  <label className="form-label" htmlFor='phone' >
-                    Numer telefonu
-                  </label>
-                  {bledy[3] ?<input
-                    type="tel" name='phone' id='phoneNo'
-                    className="form-control is-invalid"
-                    placeholder="123456789"
-                    onChange={handleForm}
-                  />:<input
-                    type="tel" name='phone' id='phoneNo'
-                    className="form-control "
-                    placeholder="123456789"
-                    onChange={handleForm}
-                  />}
-                  {bledy[3] &&<div className="invalid-feedback">
-                    Podaj poprawny numer telefonu.
-                  </div>}
-                </div>
-                  <div className="mb-3">
-                  <label className="form-label" id="ticketType" htmlFor='ticketType' >
-                    Rodzaj biletu
-                  </label>
-                  <select id='ticketType'name='ticketType' onChange={(e)=>setForm(form=>({...form,ticketType:e.target.value}))}>
-                    <option value="standard">Standard</option>
-                    <option value="student">Student</option>
-                    <option value="vip">VIP</option>
-                    <option value="premium">Premium</option>
-                    <option value="speaker">Speaker</option>
-                  </select>
+  function Form() {
+    return (
+      <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label" htmlFor='GuestName' >Imię i nazwisko</label>
+          {bledy[0] ? <input
+            type="text"  name='GuestName'
+            className="form-control is-invalid"
+            placeholder="Jan Kowalski"
+            onChange={handleForm}
+            onBlur={(e) => { if (e.target.value.length <= 3) bledy[0] = true }}
+          /> : <input
+            type="text"  name='GuestName'
+            className="form-control"
+            placeholder="Jan Kowalski"
+            onChange={handleForm}
+            onBlur={(e) => { if (e.target.value.length <= 3) bledy[0] = true }}
+          />}
+          {bledy[0] && <div className="invalid-feedback">Podaj poprawne imię i nazwisko.</div>}
+        </div>
+        <div className="mb-3">
+          <label className="form-label" htmlFor='email' > Adres email</label>
+          {bledy[1] ? <input
+            type="email" name='email'
+            className="form-control is-invalid"
+            placeholder="jan.kowalski@mail.com"
+            onChange={handleForm}
+            onBlur={(e) => { if (e.target.value.length != 12 && e.target.value.length != 9) bledy[2] = true }}
+          /> : <input
+            type="email" name='email'
+            className="form-control "
+            placeholder="jan.kowalski@mail.com"
+            onChange={handleForm}
+            onBlur={(e) => { if (e.target.value.length != 12 && e.target.value.length != 9) bledy[2] = true }}
+          />}
+          {bledy[1] && <div className="invalid-feedback">Podaj poprawny email.</div>}
+        </div>
+        <div className="mb-3">
+          <label className="form-label" htmlFor='phone' >Numer telefonu </label>
+          {bledy[3] ? <input
+            type="tel" name='phone' 
+            className="form-control is-invalid"
+            placeholder="123456789"
+            onChange={handleForm}
+          /> : <input
+            type="tel" name='phone'
+            className="form-control "
+            placeholder="123456789"
+            onChange={handleForm}
+          />}
+          {bledy[3] && <div className="invalid-feedback">Podaj poprawny numer telefonu.</div>}
+        </div>
+        <div className="mb-3">
+          <label className="form-label" htmlFor='ticketType' >
+            Rodzaj biletu
+          </label>
+          <select  name='ticketType' onChange={(e) => setForm(form => ({ ...form, ticketType: e.target.value }))}>
+            <option value="Standard">Standard</option>
+            <option value="Student">Student</option>
+            <option value="Vip">VIP</option>
+            <option value="Premium">Premium</option>
+            <option value="Speaker">Speaker</option>
+          </select>
 
-                </div>
+        </div>
 
-                <button
-                  type="submit"
-                  className="btn btn-primary w-100"
-                >
-                  Dodaj uczestnika
-                </button>
+        <button
+          type="submit"
+          className="btn btn-primary w-100"
+        >
+          Dodaj uczestnika
+        </button>
 
-              </form>
-  )
-}
-const handleSubmit=( e: React.SubmitEvent<HTMLFormElement>)=>{
-  console.log(guests);
-  e.preventDefault();
-  if(bledy[0]==false &&bledy[1]==false&&bledy[2]==false)
-  {let p=form.phone;
-  if(p.length==9)p="+48"+p;
-  const g:guest={...form,id:guests.length+1,phone:p}
-  setGuests([...guests,g])
-  setForm({name:"",email:"",phone:"",ticketType:""})}
-}
-const handleForm=(e: React.ChangeEvent<HTMLInputElement, HTMLSelectElement>)=>{
-setForm(form=>({...form,[e.target.name]:e.target.value}))
-}
+      </form>
+    )
+  }
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    console.log(guests);
+    e.preventDefault();
+    if (bledy[0] == false && bledy[1] == false && bledy[2] == false) {
+      let p = form.phone;
+      if (p.length == 9) p = "+48" + p;
+      const g: guest = { ...form, id: guests.length + 1, phone: p }
+      setGuests([...guests, g])
+      setForm({ name: "", email: "", phone: "", ticketType: "Standard" })
+    }
+  }
+  const handleForm = (e: React.ChangeEvent<HTMLInputElement, HTMLSelectElement>) => {
+    setForm(form => ({ ...form, [e.target.name]: e.target.value }));
+  }
 
   return (
     <>
-      {/* <!-- NAVBAR --> */}
+    {/* <!-- NAVBAR --> */}
       <nav className="navbar navbar-dark bg-dark mb-4">
         <div className="container">
           <span className="navbar-brand fw-bold">
@@ -223,7 +212,7 @@ setForm(form=>({...form,[e.target.name]:e.target.value}))
                 Wolne miejsca
               </div>
               <div className="display-6 fw-bold text-success">
-                {10-guests.length}
+                {10 - guests.length}
               </div>
             </div>
           </div>
@@ -249,8 +238,8 @@ setForm(form=>({...form,[e.target.name]:e.target.value}))
               <h2 className="h5 fw-bold mb-3">
                 Dodaj uczestnika
               </h2>
-            <Form></Form>
-              
+              <Form></Form>
+
             </section>
           </div>
 
@@ -301,7 +290,7 @@ setForm(form=>({...form,[e.target.name]:e.target.value}))
 
               {/* <!-- GUEST ITEMS --> */}
               <div className="list-group list-group-flush">
-                {guests.map(gu=><GuestItem {...gu} key={gu.name} />)}
+                {guests.map(gu => <GuestItem {...gu} key={gu.name} />)}
               </div>
 
 
