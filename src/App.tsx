@@ -79,7 +79,7 @@ function App() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", ticketType: "standard" });
   const [bledy, ustawBledy] = useState([false, false, false]);
   var b = [false, false, false]
-
+  const [filter, ustawFilter] = useState("wszystko");
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     console.log(guests);
     e.preventDefault();
@@ -160,7 +160,7 @@ function App() {
         </div>
 
         <div className="row g-4">
-          {/* <!-- REGISTRATION FORM --> */}
+          {guests.length<10 &&
           <div className="col-lg-4">
             <section className="card shadow-sm p-4">
               <h2 className="h5 fw-bold mb-3">
@@ -210,7 +210,7 @@ function App() {
                     className="form-control is-invalid"
                     placeholder="123456789"
                     onChange={handleForm}
-                    onBlur={(e) => { if (e.target.value.length != 12 && e.target.value.length != 9) { b[2] = true; ustawBledy([...b]) } else { b[2] = false; ustawBledy([...b]) } }}
+                    onBlur={(e) => { if (e.target.value.replaceAll(" ","").length != 12 && e.target.value.replaceAll(" ","").length != 9) { b[2] = true; ustawBledy([...b]) } else { b[2] = false; ustawBledy([...b]) } }}
                   /> : <input
                     type="tel" name='phone' id='phone'
                     className="form-control "
@@ -244,7 +244,7 @@ function App() {
               </form>
 
             </section>
-          </div>
+          </div>}
 
 
           {/* <!-- GUEST LIST --> */}
@@ -267,7 +267,7 @@ function App() {
 
 
               {/* <!-- SEARCH AND FILTER --> */}
-              {/* <div className="row g-2 mb-4">
+              <div className="row g-2 mb-4">
 
                 <div className="col-md-7">
                   <input
@@ -278,22 +278,22 @@ function App() {
                 </div>
 
                 <div className="col-md-5">
-                  <select className="form-select">
-                    <option>Wszystkie bilety</option>
-                    <option>Standard</option>
-                    <option>Student</option>
-                    <option>VIP</option>
-                    <option>Premium</option>
-                    <option>Speaker</option>
+                  <select className="form-select" onChange={(e)=>ustawFilter(e.target.value)}>
+                    <option value={"wszystko"}>Wszystkie bilety</option>
+                    <option value={"standard"}>Standard</option>
+                    <option value={"student"}>Student</option>
+                    <option value={"vip"}>VIP</option>
+                    <option value={"premium"}>Premium</option>
+                    <option value={"speaker"}>Speaker</option>
                   </select>
                 </div>
 
-              </div> */}
+              </div>
 
 
               {/* <!-- GUEST ITEMS --> */}
               <div className="list-group list-group-flush">
-                {guests.map(gu => <GuestItem {...gu} key={gu.name} />)}
+                {guests.map(gu => ((gu.ticketType==filter || filter=="wszystko")&&<GuestItem {...gu} key={gu.name} />))}
               </div>
 
 
