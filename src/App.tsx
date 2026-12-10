@@ -31,8 +31,12 @@ interface guest {
   phone: string,
   ticketType: string,
 }
-function GuestItem(g: guest) {
-  var inicjal = g.name.split(" ");
+interface GuestItems{
+  g:guest,
+  usun:()=>void
+}
+function GuestItem(guest:GuestItems) {
+  var inicjal = guest.g.name.split(" ");
   //const[form,setForm]=useState({name:"",email:"",phoneNo:"",ticke})
   return (
     <article className="list-group-item px-0 py-3">
@@ -45,24 +49,25 @@ function GuestItem(g: guest) {
 
         <div className="flex-grow-1">
           <div className="fw-semibold">
-            {g.name}
+            {guest.g.name}
           </div>
           <div className="small text-secondary">
-            {g.email}
+            {guest.g.email}
           </div>
           <div className="small text-secondary">
-            {g.phone}
+            {guest.g.phone}
           </div>
         </div>
 
         <div className="text-end">
           <span className="badge bg-primary">
-            {g.ticketType}
+            {guest.g.ticketType}
           </span>
           <div className="mt-2">
             <button
               className="btn btn-sm btn-outline-danger"
               type="button"
+              onClick={guest.usun}
             >
               Usuń
             </button>
@@ -95,12 +100,6 @@ function App() {
     setForm(form => ({ ...form, [e.target.name]: e.target.value }));
   }
   const [searchText, setSearchText] = useState("");
-  function wyswietlATekst(event: React.ChangeEvent<HTMLInputElement>) {
-    const value = event.target.value;
-    setSearchText(value);
-
-  }
-
   return (
     <>
       {/* <!-- NAVBAR --> */}
@@ -300,7 +299,7 @@ function App() {
               {/* <!-- GUEST ITEMS --> */}
               <div className="list-group list-group-flush">
              
-                {guests.map(gu => (((gu.ticketType == filter || filter == "wszystko")&&(gu.name.toLowerCase().includes(searchText)||searchText=="")) && <GuestItem {...gu} key={gu.name} />))}
+                {guests.map(gu => (((gu.ticketType == filter || filter == "wszystko")&&(gu.name.toLowerCase().includes(searchText)||searchText=="")) && <GuestItem g={gu} key={gu.name} usun={()=>{guests.splice(guests.indexOf(gu),1);setGuests([...guests])}} />))}
               </div>
 
 
